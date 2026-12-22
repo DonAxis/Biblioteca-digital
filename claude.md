@@ -1,5 +1,11 @@
 # HALL — Tu sala de estudio digital
 
+> 🛑 **CARPETA DE RESPALDO — NO TRABAJAR AQUÍ (desde 2026-12-22)**
+> La biblioteca se mudó a `D:\trabajando\cursitos\biblioteca` (mismo repo `DonAxis/Biblioteca-digital`),
+> junto a Campus, y ahora se publica en Firebase (`biblioteca-digital-ub`, sitio `digitalhall-biblioteca`).
+> Esta carpeta se conserva solo como respaldo hasta que el dominio nuevo funcione. No edites código,
+> no hagas commit ni push desde aquí. Todo lo que sigue abajo es la versión vieja (HashRouter, GitHub Pages).
+
 Portal del ecosistema HALL (`digitalhall.com.mx`). Este repo contiene la portada (la "puerta"),
 Orientación vocacional y la Biblioteca (repositorio científico). Frontend estático en GitHub Pages, backend en Firebase.
 
