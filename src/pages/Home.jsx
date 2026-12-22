@@ -38,10 +38,10 @@ const PLATAFORMAS = [
     id: 'noticias',
     num: '04',
     nombre: 'Noticias',
-    pregunta: 'NotiWeb',
+    pregunta: 'Gaceta',
     descripcion: 'Noticias y actualidad del ecosistema HALL.',
     cta: 'Leer noticias',
-    href: 'https://donaxis.github.io/NotiWeb/',
+    href: 'https://gaceta.ilbcontrol.mx/',
     span: 'lg:col-span-6',
   },
 ]

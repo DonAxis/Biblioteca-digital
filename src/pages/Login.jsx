@@ -71,7 +71,7 @@ export const Login = () => {
             </div>
           </div>
           <h1 className="text-3xl font-serif font-bold text-primary-800">Biblioteca Digital</h1>
-          <p className="text-gray-500 mt-2 text-sm">Inicia sesión para acceder al repositorio universitario</p>
+          <p className="text-gray-500 mt-2 text-sm">Inicia sesión para leer y descargar documentos. Es la misma cuenta de Campus.</p>
         </div>
 
         <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-8">
@@ -116,6 +116,12 @@ export const Login = () => {
               {loading ? 'Iniciando sesión...' : 'Iniciar sesión'}
             </button>
           </form>
+          <p className="text-sm text-gray-500 text-center mt-5">
+            ¿No tienes cuenta?{' '}
+            <a href="https://campus.digitalhall.com.mx/registro" className="text-primary-700 font-medium hover:underline">
+              Créala gratis en Campus
+            </a>
+          </p>
         </div>
       </div>
     </div>

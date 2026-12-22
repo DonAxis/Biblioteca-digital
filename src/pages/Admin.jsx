@@ -106,7 +106,7 @@ export const Admin = () => {
     setUploadSuccess(false)
 
     try {
-      const { fileUrl, storagePath } = await uploadPDF(form.file, setProgress)
+      const { storagePath } = await uploadPDF(form.file, setProgress)
       await addDocument({
         title:      form.title.trim(),
         author:     form.author.trim(),
@@ -118,7 +118,6 @@ export const Admin = () => {
         keywords:   form.keywords.split(',').map(k => k.trim()).filter(Boolean),
         doi:        form.doi.trim(),
         source:     form.source.trim(),
-        fileUrl,
         storagePath,
         fileSize:   form.file.size,
         uploadedBy: currentUser.uid,

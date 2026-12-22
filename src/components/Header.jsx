@@ -35,7 +35,7 @@ export const Header = () => {
           </a>
           <Link to="/biblioteca" className="text-sm text-gray-300 hover:text-hall-gold transition-colors">Biblioteca</Link>
           <a
-            href="https://donaxis.github.io/NotiWeb/"
+            href="https://gaceta.ilbcontrol.mx/"
             target="_blank"
             rel="noopener noreferrer"
             className="text-sm text-gray-300 hover:text-hall-gold transition-colors"

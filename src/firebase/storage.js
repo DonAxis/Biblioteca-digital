@@ -2,7 +2,7 @@ import {
   getStorage,
   ref,
   uploadBytesResumable,
-  getDownloadURL,
+  getBlob,
   deleteObject,
 } from 'firebase/storage'
 import { app } from './config'
@@ -22,13 +22,18 @@ export const uploadPDF = (file, onProgress) => {
         onProgress?.(pct)
       },
       reject,
-      async () => {
-        const fileUrl = await getDownloadURL(task.snapshot.ref)
-        resolve({ fileUrl, storagePath: `documents/${fileName}` })
-      }
+      () => resolve({ storagePath: `documents/${fileName}` })
     )
   })
 }
 
 export const deletePDF = (storagePath) =>
   deleteObject(ref(storage, storagePath))
+
+// Descarga el PDF con la sesión del usuario: las reglas de Storage (storage.rules)
+// lo revisan en cada petición. No se guarda ningún enlace público en la ficha,
+// porque las fichas se pueden leer sin cuenta.
+export const getPDF = async (storagePath) => {
+  const blob = await getBlob(ref(storage, storagePath))
+  return URL.createObjectURL(blob)
+}

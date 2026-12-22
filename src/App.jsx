@@ -1,4 +1,4 @@
-import { HashRouter, Routes, Route } from 'react-router-dom'
+import { BrowserRouter, Routes, Route } from 'react-router-dom'
 import { AuthProvider } from './contexts/AuthContext'
 import { Header } from './components/Header'
 import { Footer } from './components/Footer'
@@ -14,7 +14,7 @@ import { Biblioteca }  from './pages/Biblioteca'
 export default function App() {
   return (
     <AuthProvider>
-      <HashRouter>
+      <BrowserRouter>
         <div className="flex flex-col min-h-screen">
           <Header />
           <main className="flex-1">
@@ -23,15 +23,16 @@ export default function App() {
               <Route path="/login"         element={<Login />} />
               <Route path="/orientacion"   element={<Orientacion />} />
               <Route path="/biblioteca"    element={<Biblioteca />} />
-              <Route path="/browse"        element={<ProtectedRoute><Browse /></ProtectedRoute>} />
-              <Route path="/document/:id"  element={<ProtectedRoute><Document /></ProtectedRoute>} />
+              {/* Buscar y ver fichas es libre; leer y descargar pide cuenta gratis (ver Document) */}
+              <Route path="/browse"        element={<Browse />} />
+              <Route path="/document/:id"  element={<Document />} />
               <Route path="/admin"         element={<ProtectedRoute><Admin /></ProtectedRoute>} />
               <Route path="*"              element={<Home />} />
             </Routes>
           </main>
           <Footer />
         </div>
-      </HashRouter>
+      </BrowserRouter>
     </AuthProvider>
   )
 }

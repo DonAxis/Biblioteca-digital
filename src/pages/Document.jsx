@@ -1,7 +1,9 @@
 import { useState, useEffect } from 'react'
-import { useParams, useNavigate } from 'react-router-dom'
+import { useParams, useNavigate, useLocation, Link } from 'react-router-dom'
+import { useAuth } from '../contexts/AuthContext'
 import { getDocument, incrementDownloads } from '../firebase/firestore'
 import { PDFViewer } from '../components/PDFViewer'
+import { getPDF } from '../firebase/storage'
 import { SECTIONS, DOCUMENT_TYPES, LICENSES } from '../constants'
 
 const formatSize = (bytes) => {
@@ -13,10 +15,34 @@ const formatSize = (bytes) => {
 export const Document = () => {
   const { id }   = useParams()
   const navigate = useNavigate()
+  const location = useLocation()
+  const { currentUser } = useAuth()
   const [doc, setDoc]           = useState(null)
   const [loading, setLoading]   = useState(true)
   const [error, setError]       = useState(null)
   const [showViewer, setShowViewer] = useState(false)
+  const [pdfUrl, setPdfUrl]         = useState(null)   // copia local del PDF, solo con sesión
+  const [pdfError, setPdfError]     = useState(null)
+  const [pdfLoading, setPdfLoading] = useState(false)
+
+  // Libera la copia local al salir de la página
+  useEffect(() => () => { if (pdfUrl) URL.revokeObjectURL(pdfUrl) }, [pdfUrl])
+
+  const cargarPDF = async () => {
+    if (pdfUrl) return pdfUrl
+    setPdfLoading(true)
+    setPdfError(null)
+    try {
+      const url = await getPDF(doc.storagePath)
+      setPdfUrl(url)
+      return url
+    } catch {
+      setPdfError('No se pudo abrir el PDF. Revisa tu conexión o vuelve a iniciar sesión.')
+      return null
+    } finally {
+      setPdfLoading(false)
+    }
+  }
 
   useEffect(() => {
     getDocument(id)
@@ -25,9 +51,20 @@ export const Document = () => {
       .finally(() => setLoading(false))
   }, [id])
 
+  // Si contar la descarga falla, la descarga no se pierde.
   const handleDownload = async () => {
-    await incrementDownloads(id)
-    window.open(doc.fileUrl, '_blank')
+    const url = await cargarPDF()
+    if (!url) return
+    const a = window.document.createElement('a')
+    a.href = url
+    a.download = `${doc.title}.pdf`
+    a.click()
+    incrementDownloads(id).catch(() => {})
+  }
+
+  const handleViewer = async () => {
+    if (showViewer) return setShowViewer(false)
+    if (await cargarPDF()) setShowViewer(true)
   }
 
   if (loading) {
@@ -139,25 +176,45 @@ export const Document = () => {
         </div>
       </div>
 
-      {/* Acciones */}
+      {/* Acciones: leer y descargar piden una cuenta gratis */}
+      {!currentUser && doc.storagePath && (
+        <div className="mb-6 bg-hall-cream border border-hall-gold/40 rounded-lg p-4 flex flex-wrap items-center justify-between gap-3">
+          <p className="text-sm text-gray-700">Para leer o descargar este documento, inicia sesión. La cuenta es gratis.</p>
+          <Link
+            to="/login"
+            state={{ from: location }}
+            className="bg-primary-700 text-white px-5 py-2.5 rounded-lg font-medium hover:bg-primary-800 transition-colors"
+          >
+            Iniciar sesión
+          </Link>
+        </div>
+      )}
+      {currentUser && doc.storagePath && (
       <div className="flex flex-wrap gap-3 mb-6">
         <button
-          onClick={() => setShowViewer(v => !v)}
+          onClick={handleViewer}
+          disabled={pdfLoading}
           className="bg-primary-700 text-white px-5 py-2.5 rounded-lg font-medium hover:bg-primary-800 transition-colors flex items-center gap-2"
         >
-          {showViewer ? '✕ Cerrar visor' : '👁 Leer en línea'}
+          {showViewer ? '✕ Cerrar visor' : pdfLoading ? 'Abriendo…' : '👁 Leer en línea'}
         </button>
         <button
           onClick={handleDownload}
+          disabled={pdfLoading}
           className="border border-primary-700 text-primary-700 px-5 py-2.5 rounded-lg font-medium hover:bg-primary-50 transition-colors flex items-center gap-2"
         >
           ⬇️ Descargar PDF
         </button>
       </div>
+      )}
 
-      {showViewer && (
+      {pdfError && (
+        <div className="mb-6 bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-lg text-sm">{pdfError}</div>
+      )}
+
+      {currentUser && showViewer && pdfUrl && (
         <div className="mb-8">
-          <PDFViewer fileUrl={doc.fileUrl} />
+          <PDFViewer fileUrl={pdfUrl} />
         </div>
       )}
     </div>
