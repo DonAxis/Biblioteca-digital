@@ -10,7 +10,11 @@ const ancho = 'max-w-[1440px] mx-auto px-5 md:px-10 xl:px-16'
 const subrayado = 'inline-block font-semibold border-b-2 border-hall-gold pb-0.5 hover:border-hall-navy transition-colors'
 
 const Tarjeta = ({ l }) => (
-  <Enlace a={l.a} className="block rounded-[10px] overflow-hidden bg-hall-cream text-hall-navy">
+  <Enlace
+    a={l.a}
+    salida={{ zona: l.id, tarjeta: true, imagen: (e) => e.currentTarget.querySelector('img') }}
+    className="block rounded-[10px] overflow-hidden bg-hall-cream text-hall-navy"
+  >
     <img src={`/escuela/${l.id}.webp`} width="760" height="365" alt="" loading="lazy" className="block w-full h-auto" />
     <span className="block px-[18px] pt-4 pb-[18px]">
       <span role="heading" aria-level="2" className="block font-serif font-bold text-2xl">{l.nombre}</span>
@@ -24,7 +28,7 @@ const Seccion = ({ l, children }) => (
   <div>
     <h2 className="font-serif font-bold text-[2.125rem] leading-tight">{l.nombre}</h2>
     <p className="mt-2.5 mb-5">{l.descripcion}</p>
-    <Enlace a={l.a} className={subrayado}>{l.accion}</Enlace>
+    <Enlace a={l.accionA ?? l.a} salida={{}} className={subrayado}>{l.accion}</Enlace>
     {children}
   </div>
 )
@@ -73,7 +77,7 @@ export const Home = () => (
         <Seccion l={porId.campus}>
           <p className="mt-6 pt-4 border-t border-[#d3c6a8]">
             <strong className="font-semibold">Orientación.</strong> {porId.orientacion.descripcion}{' '}
-            <Enlace a={porId.orientacion.a} className={subrayado}>{porId.orientacion.accion}</Enlace>
+            <Enlace a={porId.orientacion.a} salida={{}} className={subrayado}>{porId.orientacion.accion}</Enlace>
           </p>
         </Seccion>
         <Seccion l={porId.noticias} />

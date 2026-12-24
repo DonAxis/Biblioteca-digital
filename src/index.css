@@ -27,16 +27,20 @@
 }
 
 /* Al llegar, se encienden las luces de la escuela (una sola vez) */
-.escuela-luces {
-  opacity: 0;
-}
 @media (prefers-reduced-motion: no-preference) {
-  .escuela-luces {
+  .escuela {
     animation: encender 1.1s cubic-bezier(0.16, 1, 0.3, 1);
   }
 }
 @keyframes encender {
   from {
-    opacity: 0.65;
+    filter: brightness(0.4);
   }
+}
+
+/* Las zonas del dibujo no muestran recuadro al tocarlas; el teclado usa los letreros, que sí lo tienen */
+.zona,
+.zona * {
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
 }

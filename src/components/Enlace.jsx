@@ -1,13 +1,14 @@
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
+import { preparar, salir } from '../transicion'
 
 // Un enlace a cualquier parte: rutas propias ("/biblioteca") o sitios de afuera ("https://…").
-// La gaceta vive en otro dominio, así que se abre en otra pestaña.
-export const Enlace = ({ a, children, ...props }) => {
-  if (a.startsWith('/')) return <Link to={a} {...props}>{children}</Link>
-  const otroSitio = !a.includes('digitalhall.com.mx')
-  return (
-    <a href={a} {...(otroSitio && { target: '_blank', rel: 'noopener noreferrer' })} {...props}>
-      {children}
-    </a>
-  )
+// Con `salida` cambia de página con el acercamiento: { zona, imagen, tarjeta }. `salida={{}}` solo oscurece.
+export const Enlace = ({ a, salida, children, ...props }) => {
+  const navegar = useNavigate()
+  const eventos = salida && {
+    onClick: (e) => salir(e, a, { ...salida, imagen: salida.imagen?.(e), navegar }),
+    onPointerEnter: () => preparar(a),
+  }
+  if (a.startsWith('/')) return <Link to={a} {...eventos} {...props}>{children}</Link>
+  return <a href={a} {...eventos} {...props}>{children}</a>
 }

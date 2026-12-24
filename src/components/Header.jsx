@@ -52,7 +52,7 @@ export const Header = () => {
         <nav id="menu" aria-label="Principal" className={`${abierto ? 'block' : 'hidden'} md:block basis-full md:basis-auto md:ml-auto pt-3 md:pt-0`}>
           <ul className="md:flex md:items-center md:gap-8">
             {MENU.map((m) => (
-              <li key={m.nombre}><Enlace a={m.a} className={claseEnlace}>{m.nombre}</Enlace></li>
+              <li key={m.nombre}><Enlace a={m.a} salida={{}} className={claseEnlace}>{m.nombre}</Enlace></li>
             ))}
             {isAdmin && <li><Link to="/admin" className={claseEnlace}>Admin</Link></li>}
             {currentUser && (

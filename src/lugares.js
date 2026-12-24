@@ -1,5 +1,5 @@
 // Los lugares de la escuela: lo usan la portada, el menú y el pie.
-const CAMPUS = 'https://campus.digitalhall.com.mx'
+export const CAMPUS = 'https://campus.digitalhall.com.mx'
 
 export const LUGARES = [
   {
@@ -8,7 +8,8 @@ export const LUGARES = [
     lema: 'Cursos en línea',
     descripcion: 'Cursos en línea con video, ejercicios y certificado HALL.',
     accion: 'Ver los cursos',
-    a: `${CAMPUS}/cursos`,
+    a: `${CAMPUS}/`,
+    accionA: `${CAMPUS}/cursos`, // el botón de texto va directo a la lista
   },
   {
     id: 'orientacion',
@@ -38,7 +39,7 @@ export const LUGARES = [
 
 // En el menú, Orientación no aparece: es parte de Campus.
 export const MENU = [
-  { nombre: 'Campus', a: CAMPUS },
+  { nombre: 'Campus', a: `${CAMPUS}/` },
   { nombre: 'Noticias', a: 'https://gaceta.ilbcontrol.mx/' },
   { nombre: 'Biblioteca', a: '/biblioteca' },
 ]

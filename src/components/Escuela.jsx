@@ -1,18 +1,11 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { Enlace } from './Enlace'
 
 // El dibujo (public/escuela/escuela.svg) es fijo y sale de scripts/escena.mjs.
-// Encima van las cuatro zonas: al señalar una, el resto de la escuela se apaga.
+// Encima van las cuatro zonas: son enlaces invisibles; al señalar una, su letrero se pone dorado.
 // Las esquinas usan la misma proyección que el dibujo.
 const P = (x, y, z = 0) => [440 + (x - y) * 40, 170 + (x + y) * 20 - z * 40]
 const trazo = (puntos) => `M${puntos.map((p) => p.join(' ')).join('L')}Z`
-
-const EDIFICIO = trazo([
-  P(0, 12), P(0, 12, 3.5), P(-0.3, 12, 3.5), P(-0.3, 12, 3.64), P(-0.3, -0.3, 3.64), P(17, -0.3, 3.64), P(17, 0, 3.5), P(17, 0), // muros
-  P(17.3, -0.3), P(17.3, -0.3, -0.55), P(17.3, 12.3, -0.55), P(7.8, 12.3, -0.55), // base
-  P(7.8, 13.1, -0.55), P(4.2, 13.1, -0.55), P(4.2, 13.1, -0.39), P(4.2, 12.7, -0.23), P(4.2, 12.62, -0.23), // escalones
-  P(-0.3, 12.3, -0.55), P(-0.3, 12.3),
-])
 
 const ZONAS = {
   noticias: {
@@ -39,33 +32,26 @@ const ZONAS = {
 
 export const Escuela = ({ lugares }) => {
   const [activa, setActiva] = useState(null)
-  const senalar = (id) => ({
+  const dibujo = useRef(null)
+  const enlace = ({ id, a }) => ({
+    a,
+    salida: { zona: id, imagen: () => dibujo.current },
     onMouseEnter: () => setActiva(id),
     onMouseLeave: () => setActiva(null),
-    onFocus: () => setActiva(id),
-    onBlur: () => setActiva(null),
   })
 
   return (
     <div className="relative">
       <img
+        ref={dibujo}
         src="/escuela/escuela.svg"
         width="1270"
         height="890"
         alt="Escuela vista desde arriba: vestíbulo con la gaceta en el muro, salón de clases, biblioteca y una oficina de orientación."
-        className="block w-full h-auto"
+        className="escuela block w-full h-auto"
       />
 
       <svg viewBox="-70 0 1270 890" className="absolute inset-0 w-full h-full" aria-hidden="true">
-        <path d={EDIFICIO} className="escuela-luces fill-hall-dark pointer-events-none" />
-        {lugares.map(({ id }) => (
-          <path
-            key={id}
-            d={EDIFICIO + ZONAS[id].forma}
-            fillRule="evenodd"
-            className={`fill-hall-dark pointer-events-none transition-opacity duration-300 ease-out ${activa === id ? 'opacity-60' : 'opacity-0'}`}
-          />
-        ))}
         <g className="hidden md:block">
           {lugares.map(({ id }) => {
             const [[x1, y1], [x2, y2]] = ZONAS[id].guia
@@ -78,7 +64,7 @@ export const Escuela = ({ lugares }) => {
           })}
         </g>
         {lugares.map((l) => (
-          <Enlace key={l.id} a={l.a} tabIndex={-1} {...senalar(l.id)}>
+          <Enlace key={l.id} {...enlace(l)} tabIndex={-1} className="zona">
             <path d={ZONAS[l.id].forma} fill="transparent" className="cursor-pointer" />
           </Enlace>
         ))}
@@ -87,8 +73,7 @@ export const Escuela = ({ lugares }) => {
       {lugares.map((l) => (
         <Enlace
           key={l.id}
-          a={l.a}
-          {...senalar(l.id)}
+          {...enlace(l)}
           style={ZONAS[l.id].letrero}
           className={`hidden md:block absolute rounded-md px-3.5 py-2 text-hall-navy leading-tight transition-colors duration-200 ${activa === l.id ? 'bg-hall-gold' : 'bg-[#fffaf0]'}`}
         >
