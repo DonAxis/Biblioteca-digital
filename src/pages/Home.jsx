@@ -1,124 +1,101 @@
-import { Link } from 'react-router-dom'
+import { useState } from 'react'
+import { Link, useNavigate } from 'react-router-dom'
+import { Enlace } from '../components/Enlace'
+import { Escuela } from '../components/Escuela'
+import { SECTIONS } from '../constants'
+import { LUGARES } from '../lugares'
 
-// Orden = el camino del estudiante: ¿qué estudiar? → aprende → investiga → entérate
-// `span` define el ancho en la rejilla de 12 columnas (escritorio).
-const PLATAFORMAS = [
-  {
-    id: 'orientacion',
-    num: '01',
-    nombre: 'Orientación',
-    pregunta: '¿Qué estudiar?',
-    descripcion: 'Descubre qué carreras encajan contigo según las áreas que te gustan y las que prefieres evitar.',
-    cta: 'Hacer el test',
-    to: '/orientacion',
-    span: 'lg:col-span-4',
-  },
-  {
-    id: 'campus',
-    num: '02',
-    nombre: 'Campus',
-    pregunta: 'Aprende y certifícate',
-    descripcion: 'Cursos con video, ejercicios y certificado HALL. Aprende a tu ritmo y demuestra lo que sabes.',
-    cta: 'Ir a Campus',
-    href: 'https://campus.digitalhall.com.mx',
-    span: 'lg:col-span-8',
-    destacado: true,
-  },
-  {
-    id: 'biblioteca',
-    num: '03',
-    nombre: 'Biblioteca',
-    pregunta: 'Consulta e investiga',
-    descripcion: 'Artículos, tesis, revistas y documentos académicos de acceso abierto.',
-    cta: 'Entrar a la biblioteca',
-    to: '/biblioteca',
-    span: 'lg:col-span-6',
-  },
-  {
-    id: 'noticias',
-    num: '04',
-    nombre: 'Noticias',
-    pregunta: 'Gaceta',
-    descripcion: 'Noticias y actualidad del ecosistema HALL.',
-    cta: 'Leer noticias',
-    href: 'https://gaceta.ilbcontrol.mx/',
-    span: 'lg:col-span-6',
-  },
-]
+const porId = Object.fromEntries(LUGARES.map((l) => [l.id, l]))
+const ancho = 'max-w-[1440px] mx-auto px-5 md:px-10 xl:px-16'
+const subrayado = 'inline-block font-semibold border-b-2 border-hall-gold pb-0.5 hover:border-hall-navy transition-colors'
 
-const Celda = ({ p }) => {
-  const contenido = (
-    <>
-      <div className="flex items-start justify-between mb-10">
-        <span className="font-display text-3xl text-hall-gold leading-none">{p.num}</span>
-        {p.destacado && (
-          <span className="bg-hall-gold text-hall-navy font-inter text-[11px] font-semibold uppercase tracking-widest px-3 py-1 rounded-full">
-            Nuevo
-          </span>
-        )}
-      </div>
+const Tarjeta = ({ l }) => (
+  <Enlace a={l.a} className="block rounded-[10px] overflow-hidden bg-hall-cream text-hall-navy">
+    <img src={`/escuela/${l.id}.webp`} width="760" height="365" alt="" loading="lazy" className="block w-full h-auto" />
+    <span className="block px-[18px] pt-4 pb-[18px]">
+      <span role="heading" aria-level="2" className="block font-serif font-bold text-2xl">{l.nombre}</span>
+      <span className="block mt-1 mb-3.5">{l.descripcion}</span>
+      <span className="block rounded bg-hall-navy text-white font-semibold text-center py-3.5">{l.accion}</span>
+    </span>
+  </Enlace>
+)
 
-      <p className="font-inter text-xs font-medium uppercase tracking-[0.2em] text-hall-navy/50 mb-2">
-        {p.pregunta}
-      </p>
-      <h2 className={`font-display text-hall-navy leading-none mb-5 ${p.destacado ? 'text-6xl md:text-7xl' : 'text-5xl'}`}>
-        {p.nombre}
-      </h2>
-      <p className={`font-inter text-hall-navy/70 leading-relaxed mb-8 flex-1 ${p.destacado ? 'text-base max-w-md' : 'text-sm max-w-sm'}`}>
-        {p.descripcion}
-      </p>
+const Seccion = ({ l, children }) => (
+  <div>
+    <h2 className="font-serif font-bold text-[2.125rem] leading-tight">{l.nombre}</h2>
+    <p className="mt-2.5 mb-5">{l.descripcion}</p>
+    <Enlace a={l.a} className={subrayado}>{l.accion}</Enlace>
+    {children}
+  </div>
+)
 
-      <span className="font-inter text-sm font-semibold text-hall-navy underline decoration-hall-gold/50 decoration-1 underline-offset-[6px] group-hover:decoration-hall-gold group-hover:decoration-2 transition-all">
-        {p.cta}
-      </span>
-    </>
-  )
-
-  const clases = `group flex flex-col p-8 md:p-10 transition-colors ${p.span} ${
-    p.destacado ? 'bg-[#efe4cc] hover:bg-[#ebdfc3]' : 'bg-hall-cream hover:bg-[#f1ebdf]'
-  }`
-
-  return p.href ? (
-    <a href={p.href} target="_blank" rel="noopener noreferrer" className={clases}>{contenido}</a>
-  ) : (
-    <Link to={p.to} className={clases}>{contenido}</Link>
+const Buscador = () => {
+  const navigate = useNavigate()
+  const [texto, setTexto] = useState('')
+  const buscar = (e) => {
+    e.preventDefault()
+    const q = texto.trim()
+    navigate(q ? `/browse?q=${encodeURIComponent(q)}` : '/browse')
+  }
+  return (
+    <form onSubmit={buscar} role="search" className="flex">
+      <input
+        type="search"
+        value={texto}
+        onChange={(e) => setTexto(e.target.value)}
+        aria-label="Buscar en la biblioteca"
+        placeholder="Tema, autor o título"
+        className="flex-1 min-w-0 rounded-l border border-r-0 border-[#94896f] bg-white px-4 py-3.5 text-hall-navy placeholder:text-[#5a6172]"
+      />
+      <button type="submit" className="rounded-r bg-hall-navy text-white font-semibold px-5 md:px-6 hover:bg-[#263c66] transition-colors">Buscar</button>
+    </form>
   )
 }
 
 export const Home = () => (
-  <div className="bg-hall-cream">
-
-    {/* Bloque superior — editorial, alineado a la izquierda */}
-    <section className="max-w-7xl mx-auto px-6 md:px-10 pt-20 pb-24 md:pt-28 md:pb-32">
-      <div className="flex items-center gap-3 mb-10">
-        <img src="/logoHall.png" alt="" className="h-10 w-auto" />
-        <span className="font-inter text-xs font-medium uppercase tracking-[0.25em] text-hall-navy/50">
-          digitalhall.com.mx
-        </span>
-      </div>
-
-      <h1 className="font-display text-hall-navy leading-[0.85] text-[6rem] md:text-[10rem] lg:text-[12rem]">
-        HALL
-      </h1>
-      <p className="font-display italic text-hall-gold text-4xl md:text-6xl mt-2">
-        Tu sala de estudio digital
-      </p>
-      <p className="font-inter text-hall-navy/70 text-base md:text-lg leading-relaxed mt-10 max-w-xl">
-        Descubre qué estudiar, aprende con cursos certificados y consulta
-        documentos académicos, todo en un mismo lugar.
-      </p>
-    </section>
-
-    {/* Cuadrícula abierta — las líneas de 1px salen del gap sobre fondo azul tenue */}
-    <section className="border-t border-hall-navy/15">
-      <div className="max-w-7xl mx-auto">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-px bg-hall-navy/15 border-x border-hall-navy/15">
-          {PLATAFORMAS.map(p => <Celda key={p.id} p={p} />)}
+  <div className="font-inter text-[1.0625rem] leading-relaxed text-hall-navy bg-hall-noche">
+    <section className="portada-noche overflow-hidden">
+      <div className="max-w-[1440px] mx-auto xl:grid xl:grid-cols-[minmax(0,372px)_minmax(0,1fr)] xl:items-center md:pb-8 xl:pb-6">
+        <div className="relative z-10 text-hall-cream px-5 md:px-10 xl:pl-16 xl:pr-0 pt-5 md:pt-10 xl:pt-0">
+          <h1 className="font-serif font-bold leading-[1.1] text-[2.375rem] md:text-[3.25rem] xl:text-[3.5rem] text-balance">Tu sala de estudio digital</h1>
+          <p className="mt-3 xl:mt-5 md:text-lg text-[#d5d9e4] max-w-[34rem]">Cursos en línea, noticias y documentos académicos en un mismo lugar.</p>
         </div>
+        <Escuela lugares={LUGARES} />
       </div>
     </section>
 
-    <div className="border-t border-hall-navy/15 h-20" />
+    <section aria-label="Lugares de HALL" className="md:hidden px-5 pt-3 pb-9 grid gap-4">
+      {LUGARES.map((l) => <Tarjeta key={l.id} l={l} />)}
+    </section>
 
+    <section aria-label="Lugares de HALL" className="hidden md:block bg-hall-cream">
+      <div className={`${ancho} py-16 grid grid-cols-[1.25fr_1fr_1fr] gap-10 xl:gap-14`}>
+        <Seccion l={porId.campus}>
+          <p className="mt-6 pt-4 border-t border-[#d3c6a8]">
+            <strong className="font-semibold">Orientación.</strong> {porId.orientacion.descripcion}{' '}
+            <Enlace a={porId.orientacion.a} className={subrayado}>{porId.orientacion.accion}</Enlace>
+          </p>
+        </Seccion>
+        <Seccion l={porId.noticias} />
+        <Seccion l={porId.biblioteca} />
+      </div>
+    </section>
+
+    <section className="bg-white">
+      <div className={`${ancho} py-10 md:py-16 grid grid-cols-1 lg:grid-cols-[1fr_1.15fr] gap-8 lg:gap-[72px]`}>
+        <div>
+          <h2 className="font-serif font-bold text-[1.75rem] md:text-[2.125rem] leading-tight">Consulta el acervo</h2>
+          <p className="mt-2.5 mb-5">Buscar es libre. Para leer el PDF, crea tu cuenta gratis.</p>
+          <Buscador />
+        </div>
+        <ul className="sm:columns-2 gap-10">
+          {SECTIONS.map((s) => (
+            <li key={s.id} className="break-inside-avoid border-b border-[#d9d4c7]">
+              <Link to={`/browse?section=${s.id}`} className="block py-3 hover:bg-hall-cream transition-colors">{s.label}</Link>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
   </div>
 )

@@ -1,5 +1,6 @@
 /** @type {import('tailwindcss').Config} */
 export default {
+  future: { hoverOnlyWhenSupported: true },
   content: [
     './index.html',
     './src/**/*.{js,ts,jsx,tsx}',
@@ -24,11 +25,11 @@ export default {
           gold:  '#c9a84c',
           cream: '#f5f0e8',
           dark:  '#0d1424',
+          noche: '#131d36',
         },
       },
       fontFamily: {
-        serif: ['Georgia', 'Cambria', 'Times New Roman', 'serif'],
-        display: ['"Instrument Serif"', 'Georgia', 'serif'],
+        serif: ['Georgia', 'Gelasio', 'Cambria', 'Times New Roman', 'serif'],
         inter: ['Inter', 'system-ui', 'sans-serif'],
       },
     },

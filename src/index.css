@@ -6,4 +6,37 @@
   body {
     @apply bg-gray-50 text-gray-900;
   }
+  ::selection {
+    background: #c9a84c;
+    color: #0d1424;
+  }
+  :focus-visible {
+    outline: 3px solid #c9a84c;
+    outline-offset: 3px;
+  }
+}
+
+/* Portada: la luz de la escuela sobre el fondo de noche */
+.portada-noche {
+  background: radial-gradient(50% 36% at 50% 64%, rgb(233 183 90 / 0.2), transparent) #131d36;
+}
+@media (min-width: 1280px) {
+  .portada-noche {
+    background: radial-gradient(48% 46% at 62% 56%, rgb(233 183 90 / 0.22), transparent) #131d36;
+  }
+}
+
+/* Al llegar, se encienden las luces de la escuela (una sola vez) */
+.escuela-luces {
+  opacity: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .escuela-luces {
+    animation: encender 1.1s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+}
+@keyframes encender {
+  from {
+    opacity: 0.65;
+  }
 }

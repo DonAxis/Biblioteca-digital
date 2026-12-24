@@ -1,16 +1,18 @@
+import { MENU, PRIVACIDAD } from '../lugares'
+import { Enlace } from './Enlace'
+
 export const Footer = () => (
-  <footer className="bg-hall-dark text-gray-400 py-10 mt-auto">
-    <div className="max-w-7xl mx-auto px-4">
-      <div className="flex flex-col md:flex-row justify-between items-center gap-6">
-        <div className="text-center md:text-left">
-          <p className="font-serif text-hall-gold font-bold text-xl tracking-widest">HALL</p>
-          <p className="text-xs text-gray-500 italic mt-1">Tu sala de estudio digital</p>
-        </div>
-        <div className="text-center text-xs text-gray-600 space-y-1">
-          <p>Orientación · Campus · Biblioteca · Noticias</p>
-          <p>© {new Date().getFullYear()} HALL. Todos los derechos reservados.</p>
-        </div>
+  <footer className="font-inter bg-hall-noche text-[#c3c9d8] mt-auto">
+    <div className="max-w-[1440px] mx-auto px-5 md:px-10 xl:px-16 py-8 flex flex-col md:flex-row md:items-center justify-between gap-5">
+      <div>
+        <p className="font-serif font-bold text-2xl tracking-wider text-[#d8b95c]">HALL</p>
+        <p className="text-sm mt-1">© {new Date().getFullYear()} HALL. Todos los derechos reservados.</p>
       </div>
+      <ul className="flex flex-wrap gap-x-7">
+        {[...MENU, { nombre: 'Aviso de privacidad', a: PRIVACIDAD }].map((m) => (
+          <li key={m.nombre}><Enlace a={m.a} className="block py-2 hover:text-hall-gold transition-colors">{m.nombre}</Enlace></li>
+        ))}
+      </ul>
     </div>
   </footer>
 )

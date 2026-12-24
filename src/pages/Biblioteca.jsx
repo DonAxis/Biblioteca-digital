@@ -61,13 +61,20 @@ export const Biblioteca = () => {
             </button>
           </form>
 
-          <p className="text-gray-500 text-xs mt-4">
+          <p className="text-gray-300 text-sm mt-4">
             También puedes{' '}
             <button
               onClick={() => navigate('/browse')}
               className="text-hall-gold hover:underline"
             >
               explorar todos los documentos
+            </button>
+            {' '}o{' '}
+            <button
+              onClick={() => navigate('/orientacion')}
+              className="text-hall-gold hover:underline"
+            >
+              comparar carreras
             </button>
           </p>
         </div>
